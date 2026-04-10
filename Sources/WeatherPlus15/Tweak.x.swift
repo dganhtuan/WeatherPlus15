@@ -1,7 +1,6 @@
 import Orion
 import UIKit
 
-// 1. KHO CHỨA DỮ LIỆU CÀI ĐẶT
 struct Prefs {
     static var enable = true
     static var dateFormat = "MM/dd"
@@ -26,7 +25,6 @@ let dayOfWeekStrings = [
     ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"]
 ]
 
-// 2. HOOK VÀO VIEW CỦA APP THỜI TIẾT
 class DayForecastViewHook: ClassHook<UIView> {
     static let targetName = "WADayForecastView"
 
@@ -35,12 +33,25 @@ class DayForecastViewHook: ClassHook<UIView> {
         
         guard Prefs.enable else { return }
         
-        // Rút dữ liệu an toàn bằng KVC
-        let dayNumber = forecast.value(forKey: "dayNumber") as? Int ?? 0
-        let dayOfWeek = forecast.value(forKey: "dayOfWeek") as? Int ?? 1
+        // --- BỘ LỌC BỌC GIÁP CHỐNG CRASH ---
+        // Ép kiểu về NSObject để dùng hàm kiểm tra
+        guard let nsForecast = forecast as? NSObject else { return }
+        
+        // Kiểm tra xem Apple có còn giữ lại các biến này trên iOS 15 không?
+        let hasDayNumber = nsForecast.responds(to: Selector("dayNumber"))
+        let hasDayOfWeek = nsForecast.responds(to: Selector("dayOfWeek"))
+        let hasLabel = target.responds(to: Selector("dayNameLabel"))
+        
+        // NẾU APPLE ĐÃ XÓA (Như trên iOS 15), THÌ THOÁT NGAY LẬP TỨC ĐỂ KHÔNG BỊ VĂNG APP!
+        guard hasDayNumber, hasDayOfWeek, hasLabel else { 
+            return 
+        }
+        
+        // Nếu an toàn (như trên iOS 14 trở xuống) thì mới bắt đầu xử lý móc dữ liệu
+        let dayNumber = nsForecast.value(forKey: "dayNumber") as? Int ?? 0
+        let dayOfWeek = nsForecast.value(forKey: "dayOfWeek") as? Int ?? 1
         guard let dayNameLabel = target.value(forKey: "dayNameLabel") as? UILabel else { return }
 
-        // Tính ngày
         var dayComponent = DateComponents()
         dayComponent.day = dayNumber
         guard let nextDate = Calendar.current.date(byAdding: dayComponent, to: Date()) else { return }
@@ -49,7 +60,6 @@ class DayForecastViewHook: ClassHook<UIView> {
         formatter.dateFormat = Prefs.dateFormat
         let stringFromDate = formatter.string(from: nextDate)
 
-        // Ghép chữ
         var dayOfWeekText = dayNameLabel.text ?? ""
         if Prefs.dayOfWeekStyle != 0 {
             let arrayIndex = min(max(Prefs.dayOfWeekStyle, 0), 2)
@@ -64,23 +74,14 @@ class DayForecastViewHook: ClassHook<UIView> {
         default: dayOfWeekText = "\(dayOfWeekText) \(stringFromDate)"
         }
 
-        // Ép chữ vào nhãn
         dayNameLabel.text = dayOfWeekText
     }
 }
 
-// 3. KHỞI TẠO
 struct WeatherPlus15: Tweak {
     init() {
         Prefs.load()
         let name = CFNotificationName("com.tuan.weatherplus15/ReloadPrefs" as CFString)
-        CFNotificationCenterAddObserver(
-            CFNotificationCenterGetDarwinNotifyCenter(),
-            nil,
-            { _, _, _, _, _ in Prefs.load() },
-            name.rawValue,
-            nil,
-            .deliverImmediately
-        )
+        CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), nil, { _, _, _, _, _ in Prefs.load() }, name.rawValue, nil, .deliverImmediately)
     }
 }
