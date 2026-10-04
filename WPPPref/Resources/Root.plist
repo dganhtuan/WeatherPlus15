@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key> <string>PSButtonCell</string>
+			<key>label</key> <string>LƯU &amp; KHỞI ĐỘNG LẠI THỜI TIẾT</string>
+			<key>action</key> <string>killWeather</string>
+		</dict>
+
+		<dict>
+			<key>cell</key> <string>PSGroupCell</string>
+			<key>label</key> <string>KÍCH HOẠT</string>
+		</dict>
+		<dict>
+			<key>cell</key> <string>PSSwitchCell</string>
+			<key>defaults</key> <string>com.tuan.weatherplus15</string>
+			<key>key</key> <string>enable</string>
+			<key>label</key> <string>Bật Weather Plus</string>
+			<key>default</key> <true/>
+			<key>PostNotification</key> <string>com.tuan.weatherplus15/ReloadPrefs</string>
+		</dict>
+
+		<dict>
+			<key>cell</key> <string>PSGroupCell</string>
+			<key>label</key> <string>TÙY CHỈNH HIỂN THỊ</string>
+		</dict>
+		<dict>
+			<key>cell</key> <string>PSEditTextCell</string>
+			<key>defaults</key> <string>com.tuan.weatherplus15</string>
+			<key>key</key> <string>dateFormat</string>
+			<key>label</key> <string>Định dạng ngày:</string>
+			<key>default</key> <string>MM/dd</string>
+			<key>PostNotification</key> <string>com.tuan.weatherplus15/ReloadPrefs</string>
+		</dict>
+		<dict>
+			<key>cell</key> <string>PSLinkListCell</string>
+			<key>defaults</key> <string>com.tuan.weatherplus15</string>
+			<key>key</key> <string>dayOfWeekStyle</string>
+			<key>label</key> <string>Kiểu tên Thứ:</string>
+			<key>detail</key> <string>PSListItemsController</string>
+			<key>validTitles</key>
+			<array> <string>Đầy đủ (Monday)</string> <string>Viết tắt (Mon.)</string> <string>Cực ngắn (Mo)</string> </array>
+			<key>validValues</key>
+			<array> <integer>0</integer> <integer>1</integer> <integer>2</integer> </array>
+			<key>default</key> <integer>0</integer>
+			<key>PostNotification</key> <string>com.tuan.weatherplus15/ReloadPrefs</string>
+		</dict>
+		<dict>
+			<key>cell</key> <string>PSLinkListCell</string>
+			<key>defaults</key> <string>com.tuan.weatherplus15</string>
+			<key>key</key> <string>dateRowStyle</string>
+			<key>label</key> <string>Kiểu ghép chữ:</string>
+			<key>detail</key> <string>PSListItemsController</string>
+			<key>validTitles</key>
+			<array> 
+				<string>Thứ + Ngày (Monday 10/12)</string> 
+				<string>Thứ - Ngày (Monday - 10/12)</string> 
+				<string>Thứ (Ngày) (Monday (10/12))</string> 
+			</array>
+			<key>validValues</key>
+			<array> <integer>0</integer> <integer>1</integer> <integer>2</integer> </array>
+			<key>default</key> <integer>0</integer>
+			<key>PostNotification</key> <string>com.tuan.weatherplus15/ReloadPrefs</string>
+		</dict>
+
+		<dict>
+			<key>cell</key> <string>PSGroupCell</string>
+			<key>footerText</key> <string>Swift Rewrite by Anh Tuan</string>
+			<key>footerAlignment</key> <integer>1</integer>
+		</dict>
+	</array>
+	<key>title</key> <string>Weather Plus 15</string>
+</dict>
+</plist>

@@ -1,0 +1,9 @@
+Package: com.tuan.weatherplus15
+Name: WeatherPlus15
+Version: 0.0.1
+Architecture: iphoneos-arm
+Description: An awesome Orion tweak!
+Maintainer: Anh Tuan
+Author: Anh Tuan
+Section: Tweaks
+Depends: ${ORION}, firmware (>= 12.2)

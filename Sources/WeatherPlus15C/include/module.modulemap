@@ -1,0 +1,4 @@
+module WeatherPlus15C {
+    umbrella "."
+    export *
+}
